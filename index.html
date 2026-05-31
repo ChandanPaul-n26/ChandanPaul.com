@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Chess Game with Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Menu -->
+        <div id="menuScreen" class="screen active">
+            <div class="menu-content">
+                <h1>♟ Advanced Chess Game ♟</h1>
+                <div class="menu-buttons">
+                    <button id="btnTwoPlayer" class="btn btn-primary">Two Player Mode</button>
+                    <button id="btnAI" class="btn btn-primary">Play vs AI</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Setup Screen -->
+        <div id="timerScreen" class="screen">
+            <div class="timer-content">
+                <h2>⏱ Set Timer</h2>
+                <p class="timer-subtitle">Choose time per player</p>
+                <div class="timer-presets">
+                    <button class="timer-preset-btn" data-minutes="1">1 min<br><small>Bullet</small></button>
+                    <button class="timer-preset-btn" data-minutes="3">3 min<br><small>Blitz</small></button>
+                    <button class="timer-preset-btn" data-minutes="5">5 min<br><small>Blitz</small></button>
+                    <button class="timer-preset-btn" data-minutes="10">10 min<br><small>Rapid</small></button>
+                    <button class="timer-preset-btn" data-minutes="15">15 min<br><small>Rapid</small></button>
+                    <button class="timer-preset-btn" data-minutes="30">30 min<br><small>Classical</small></button>
+                </div>
+                <div class="custom-timer">
+                    <label>Custom (minutes):</label>
+                    <input type="number" id="customMinutes" min="1" max="120" value="10" />
+                    <button id="btnUseCustom" class="btn btn-primary">Use Custom</button>
+                </div>
+                <button id="btnBackTimer" class="btn btn-secondary" style="width:100%;margin-top:10px;">Back</button>
+            </div>
+        </div>
+
+        <!-- AI Difficulty Screen -->
+        <div id="difficultyScreen" class="screen">
+            <div class="difficulty-content">
+                <h2>Select AI Difficulty Level</h2>
+                <div class="difficulty-grid">
+                    <button class="difficulty-btn" data-level="1">Level 1<br><small>Random Moves</small></button>
+                    <button class="difficulty-btn" data-level="2">Level 2<br><small>Basic</small></button>
+                    <button class="difficulty-btn" data-level="3">Level 3<br><small>Easy</small></button>
+                    <button class="difficulty-btn" data-level="4">Level 4<br><small>Easy-Medium</small></button>
+                    <button class="difficulty-btn" data-level="5">Level 5<br><small>Medium</small></button>
+                    <button class="difficulty-btn" data-level="6">Level 6<br><small>Medium-Hard</small></button>
+                    <button class="difficulty-btn" data-level="7">Level 7<br><small>Hard</small></button>
+                    <button class="difficulty-btn" data-level="8">Level 8<br><small>Very Hard</small></button>
+                    <button class="difficulty-btn" data-level="9">Level 9<br><small>Expert</small></button>
+                    <button class="difficulty-btn" data-level="10">Level 10<br><small>Master</small></button>
+                </div>
+                <button id="btnBackDifficulty" class="btn btn-secondary">Back</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <h2 id="gameTitle">Chess Game</h2>
+                    <div class="status" id="gameStatus">White to move</div>
+                </div>
+                <div class="chess-clocks">
+                    <div class="clock" id="whiteClock">White: 10:00</div>
+                    <div class="clock" id="blackClock">Black: 10:00</div>
+                </div>
+                <button id="btnResetGame" class="btn btn-small">Reset Game</button>
+            </div>
+
+            <div class="game-content">
+                <div class="board-container">
+                    <div id="chessBoard" class="chess-board"></div>
+                </div>
+                <div class="side-panel">
+                    <div class="move-history">
+                        <h3>Move History</h3>
+                        <div id="moveList" class="move-list"></div>
+                    </div>
+                    <div class="captured-pieces">
+                        <h3>Captured Pieces</h3>
+                        <div id="capturedWhite" class="captured-white"></div>
+                        <div id="capturedBlack" class="captured-black"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button id="btnMenu" class="btn btn-small btn-secondary">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
